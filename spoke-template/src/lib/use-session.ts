@@ -27,12 +27,12 @@ export function useSession(): {
   const tier     = (user[`${NAMESPACE}/tier`]      as string)  ?? "starter"
 
   const session: Session = {
-    client_id:   clientId || user.email?.split("@")[0] ?? "user",
+    client_id:   clientId || (user.email?.split("@")[0] ?? "user"),
     client_name: user.name  ?? user.email ?? "User",
     email:       user.email ?? "",
     tier:        tier as Session["tier"],
     role:        roles.includes("admin") ? "admin" : "client",
   }
 
-  return { session, loading: false, error }
+  return { session, loading: false, error: error ?? undefined }
 }

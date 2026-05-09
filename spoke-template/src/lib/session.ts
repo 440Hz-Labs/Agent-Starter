@@ -32,7 +32,7 @@ export async function getServerSession(): Promise<Session | null> {
 }
 
 function slugify(email: string): string {
-  return email.split("@")[0]
+  return (email.split("@")[0] ?? "")
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "-")
     .slice(0, 20)
