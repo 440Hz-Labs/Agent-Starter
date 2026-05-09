@@ -1,63 +1,11 @@
 "use client"
 
-/**
- * Canvas page — the main workspace for your spoke agent.
- *
- * Replace DEFAULT_WIDGETS with your agent's widgets.
- * Replace the renderWidget switch with your widget components.
- */
-
-import { useEffect }       from "react"
-import { useRouter }       from "next/navigation"
-import { useSession }      from "@/lib/use-session"
-import { AGENT_IDENTITY }  from "@/config/agent"
-import { CanvasGrid }      from "@/components/canvas/canvas-grid"
-import { StatusDot }       from "@/components/ui/status-dot"
-import { HubHealthWidget } from "@/components/canvas/widgets/_EXAMPLE_hub-health"
-import type { Widget }     from "@/lib/types"
-
-// ── Define your widgets here ──────────────────────────────────
-const DEFAULT_WIDGETS: Widget[] = [
-  {
-    id:        "hub-health",
-    type:      "hub-health",
-    size:      "sm",
-    title:     "Hub",
-    order:     0,
-    config:    {},
-    connected: true,
-  },
-  // Add your agent widgets here:
-  // {
-  //   id:        "my-widget",
-  //   type:      "my-widget",
-  //   size:      "lg",
-  //   title:     "My Widget",
-  //   order:     1,
-  //   config:    {},
-  //   connected: false,
-  // },
-]
-
-// ── Map widget types to components ────────────────────────────
-function renderWidget(widget: Widget) {
-  switch (widget.type) {
-    case "hub-health":
-      return <HubHealthWidget />
-    // Add your widget cases here:
-    // case "my-widget":
-    //   return <MyWidget />
-    default:
-      return (
-        <div className="h-full flex items-center
-                        justify-center p-4 text-center">
-          <p className="font-mono text-[10px] text-[#4a4744]">
-            Unknown widget type: {widget.type}
-          </p>
-        </div>
-      )
-  }
-}
+import { useEffect }      from "react"
+import { useRouter }      from "next/navigation"
+import { useSession }     from "@/lib/use-session"
+import { AGENT_IDENTITY } from "@/config/agent"
+import { CanvasGrid }     from "@/components/canvas/canvas-grid"
+import { StatusDot }      from "@/components/ui/status-dot"
 
 export default function CanvasPage() {
   const router               = useRouter()
@@ -125,10 +73,7 @@ export default function CanvasPage() {
         pt-[44px] pb-[32px]
         px-6 py-6 max-w-[1200px] mx-auto
       ">
-        <CanvasGrid
-          widgets={DEFAULT_WIDGETS}
-          renderWidget={renderWidget}
-        />
+        <CanvasGrid />
       </main>
 
       {/* Bottom status bar */}

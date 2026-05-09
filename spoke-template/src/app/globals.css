@@ -67,3 +67,36 @@ html::before {
   0%, 100% { opacity: 1; transform: scale(1); }
   50%       { opacity: 0.4; transform: scale(0.8); }
 }
+
+/* ─── react-grid-layout overrides ────────────────────────────── */
+
+/* Ghost placeholder while dragging */
+.react-grid-placeholder {
+  background:    rgba(212, 168, 83, 0.05) !important;
+  border:        1px dashed rgba(212, 168, 83, 0.3) !important;
+  border-radius: 0 !important;
+}
+
+/* Resize handle — only visible in edit mode */
+.react-resizable-handle {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.react-resizable-handle::after {
+  border-color: #4a4744 !important;
+}
+
+/* Show resize handle when widget is being resized */
+.react-grid-item.react-grid-item--resizing
+  .react-resizable-handle,
+.react-grid-item.resizing
+  .react-resizable-handle {
+  opacity: 1;
+}
+
+/* Remove default transitions during drag to prevent jank */
+.react-grid-item.react-draggable-dragging {
+  transition: none !important;
+  z-index: 10;
+}
